@@ -1,28 +1,34 @@
+<p align="center">
+  <img src="docs/readme.png" alt="Auto Solo with A minor on the fretboard and Am F C G marked in yellow." width="100%">
+</p>
+
 # Auto Solo
 
-A browser app for beginner guitarists learning to improvise. Pick a scale and see it on the fretboard, type the chords and tempo of a backing track, then either hear an auto solo or play along while the app highlights the notes.
+A practice rig for guitarists who already know the chords. Pick a scale, type a progression, then hear a solo or play along while the neck lights up.
 
-## Commands
+| Neck | Loop | Solo |
+| --- | --- | --- |
+| 11 scales, 12 roots, note names or degrees. Full, 3-NPS, Position, and Range. | Type `Am F C G`, `C-Em-G-D`, or `A7 D7 E7`. Sus, dim, m7b5, maj7, and add9 work. A slash bass is ignored. | A new line every time you press Play, drawn from the scale on the neck. Play along mutes it and lights chord tones. |
+
+## Run it
 
 ```bash
 npm install
-npm run dev       # local development
-npm test          # music theory tests
-npm run build     # static site in dist/
-npm run preview   # serve the production build
+npm run dev
+npm test
 ```
 
-`dist/` is a static site. Deploy that folder to Vercel, Netlify, or Cloudflare Pages. The app is a single page, so it needs no redirect rules.
+Sound starts after you press Play or tap a fretboard note. Tempo, chords, scale, and the sound switches stay in this browser. Turn the backing sounds off to play over a YouTube track.
 
-Sound starts after you press Play or tap a fretboard note. Tempo, chords, scale, and the sound switches are saved in this browser.
+## How the solo is made
 
-## What it does
+Nothing is stored. Each Play rolls a new solo from the scale notes on the fretboard view you have open.
 
-- Fretboard with 11 scales, 12 roots, note names or scale degrees, and four views: Full, 3-NPS (2-NPS for pentatonic and blues), Position, and Range. The generated solo stays inside the view.
-- Chord input such as `C-Em-G-D`, `Am F C G`, and `A7 D7 E7`, plus sus, dim, m7b5, maj7, and add9. A slash bass is ignored. Unreadable tokens are reported.
-- Scale detection: major or minor by how well the chord tones fit, with a blues scale when the progression is mostly dominant 7ths.
-- Auto solo: synthesized chords, bass, and drums, plus a solo on an eighth-note grid. Play along: the solo is silent, chord tones glow, and suggested notes light up. Turn the backing sounds off to play over a YouTube track.
-- Tab of the last notes played.
+The grid is eighth notes. For each chord, the app picks some of those slots at random, then walks through the scale. Most moves are a step up or down. Downbeats lean toward notes in the current chord, and the last chord often ends on the root. A phrase sometimes comes back over the next chord instead of a brand-new shape. Solo feel changes how many slots get a note: Relaxed, Medium, or Busy. Pentatonic (safe) stays on the pentatonic notes when the scale has them. Full scale uses every note of the scale. The line never leaves the view on screen.
+
+Scale detection picks major or minor by how well the chord tones fit, and a blues scale when the progression is mostly dominant 7ths.
+
+The last notes played show up as tab.
 
 ## Layout
 

@@ -33,7 +33,7 @@ The redesign keeps every current control and its behavior. Only arrangement and 
 - Auto solo: synthesized chords, bass, and drums, plus a solo on an eighth-note grid. Play along: the solo is silent, chord tones glow, and suggested notes light up when hints are on.
 - Sound switches for chords, bass, drums, click, count-in, and hints. Tempo is 40–220. Beats per chord are 2, 4, or 8. Solo note set and density stay as they are.
 - Tab of the last notes played.
-- A single static page. `dist/` deploys to a static host and needs no redirect rules.
+- A single browser page.
 
 Out of this version, and not added by the redesign: per-chord scale changes, bends, slides, and hammer-ons in the generated solo, importing a pasted chord chart, and sharing a progression as a link.
 
