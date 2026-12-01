@@ -35,7 +35,6 @@ The last notes played show up as tab.
 - `src/music` is pure theory: scales, spelling, chords, detection, fretboard positions, and `genChunk`.
 - `src/audio` is Web Audio: Karplus-Strong plucks, drums, and a lookahead scheduler. Each Play builds a fresh graph so Stop silences notes that were already queued.
 - `src/ui` is the fretboard and controls. Note glow runs on the audio clock, outside React state.
-- `prototype/index.html` is the original single-file version.
 
 ## Not in this version
 

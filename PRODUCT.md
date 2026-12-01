@@ -43,7 +43,7 @@ The name is Auto Solo. The redesign must feel modern and must not look like a ge
 
 ## Evidence on Hand
 
-README.md states the product, the commands, and what this version excludes. The running app is the React 19, Zustand, and Vite code in `src/`, with Web Audio in `src/audio`. `prototype/index.html` is the original single-file version. There are no testimonials, prices, customer names, or marketing claims. Do not invent them.
+README.md states the product, the commands, and what this version excludes. The running app is the React 19, Zustand, and Vite code in `src/`, with Web Audio in `src/audio`. There are no testimonials, prices, customer names, or marketing claims. Do not invent them.
 
 ## Product Principles
 
